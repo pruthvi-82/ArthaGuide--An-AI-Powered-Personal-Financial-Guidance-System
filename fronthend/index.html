@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArthaGuide</title>
+  <style>
+    :root{--bg:#f6f0e3;--panel:rgba(255,250,240,.95);--line:#d8cdb8;--text:#1f2933;--muted:#52606d;--accent:#126e5a;--accent-soft:#dff4ec;--highlight:#f8ecd1;--blue-soft:#e8f1ff;--warn:#9c4221}
+    *{box-sizing:border-box}body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--text);background:radial-gradient(circle at top left,#fff7d6 0,transparent 25%),linear-gradient(135deg,#efe6d2,#f9f5eb 55%,#efe2c8)}
+    .page{max-width:1280px;margin:0 auto;padding:32px 20px 48px}.hero{margin-bottom:24px}.hero h1{margin:0 0 10px;font-size:clamp(2.4rem,4vw,4.5rem)}.hero p{margin:0;max-width:920px;line-height:1.7;color:var(--muted)}
+    .layout{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 42px rgba(82,96,109,.09)}
+    h2{margin:0 0 12px;font-size:1.6rem}.subtext{margin:0 0 18px;color:var(--muted);line-height:1.6}.badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.badge{padding:8px 12px;border-radius:999px;background:var(--highlight);font-size:.92rem;font-weight:700}
+    .inputs,.metrics,.dimension-grid,.priority-grid,.panel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.full{grid-column:1/-1}
+    .step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 18px}
+    .step-card{padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.72)}
+    .step-card strong{display:block;margin-bottom:4px}
+    .collapsible{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.72);padding:10px 14px}
+    .collapsible summary{cursor:pointer;font-weight:700}
+    .group-box{padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.72)}
+    label{display:block;margin-bottom:6px;font-weight:700}input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:1rem;background:#fff}textarea{min-height:82px;resize:vertical}
+    button{border:none;border-radius:999px;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:var(--accent-soft);color:var(--accent)}.ghost{background:#fff;color:var(--accent);border:1px solid var(--line)}button:disabled{opacity:.7;cursor:wait}
+    .result-box{min-height:260px;display:grid;gap:12px}.score-band{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;border-radius:18px;background:linear-gradient(135deg,var(--accent-soft),#fff6df);border:1px solid var(--line)}.score-pill{display:inline-block;padding:10px 16px;border-radius:999px;background:#fff;color:var(--accent);font-weight:700;white-space:nowrap}
+    .metric,.panel,.priority-card,.progress-card,.radar-box,.journey-step{padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.78)}.metric strong,.priority-card strong{display:block;margin-top:6px;font-size:1.15rem}.section-title{margin:2px 0 0;font-size:1.02rem}
+    .compact-panel{padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.78)}
+    .progress-head{display:flex;justify-content:space-between;gap:12px;font-weight:700}.progress-track,.radar-track{width:100%;height:10px;background:#efe4cf;border-radius:999px;margin:10px 0;overflow:hidden}.progress-fill,.radar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#3ea17f)}.mini-label{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--highlight);font-size:.9rem;font-weight:700}
+    .radar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}.radar-label{width:170px;font-size:.94rem}.journey-step{margin-bottom:10px}.chat-box{height:360px;overflow-y:auto;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.76);padding:14px;margin-bottom:14px}.message{margin-bottom:12px;padding:12px;border-radius:14px;line-height:1.55}.user{background:var(--blue-soft)}.bot{background:#f4eddd}.thinking{opacity:.8;font-style:italic}.chat-actions{display:grid;grid-template-columns:1fr auto auto;gap:10px}.helper{color:var(--muted);font-size:.95rem}.error{color:var(--warn);font-weight:700}.hidden{display:none}ul{margin:0;padding-left:18px}
+    @media(max-width:960px){.layout,.inputs,.metrics,.dimension-grid,.priority-grid,.panel-grid,.chat-actions,.step-grid{grid-template-columns:1fr}.score-band{flex-direction:column;align-items:flex-start}.radar-row{flex-direction:column;align-items:flex-start}.radar-label{width:auto}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <h1>ArthaGuide</h1>
+      <p>A category-based AI financial mentor where onboarding, score logic, and advice adapt to the user. Students, couples, parents, and pre-retirement users now get different questions and different visual outputs.</p>
+    </section>
+    <section class="layout">
+      <div class="card">
+        <h2>Quick Score Setup</h2>
+        <p class="subtext">This is now a shorter guided flow: choose the user type, fill essentials, then add only the category-specific details.</p>
+        <div class="step-grid">
+          <div class="step-card"><strong>Step 1</strong>Choose user category and goal</div>
+          <div class="step-card"><strong>Step 2</strong>Fill core money details</div>
+          <div class="step-card"><strong>Step 3</strong>Add only relevant life-stage inputs</div>
+        </div>
+        <div class="badge-row"><span class="badge">Category-specific questions</span><span class="badge">Different score behavior</span><span class="badge">Visual journey output</span></div>
+        <div class="inputs">
+          <div class="full"><label for="category">User Category</label><select id="category"><option value="">Select your category</option><option value="student">Student</option><option value="salaried">Salaried Professional</option><option value="newly_married">Newly Married Couple</option><option value="parent">Parent / Family Planner</option><option value="pre_retirement">Pre-Retirement Planner</option></select></div>
+          <div class="full"><label for="primaryGoal">Primary Financial Goal</label><input id="primaryGoal" placeholder="e.g. Build emergency fund, save for higher studies, buy a house, retire early"></div>
+          <div class="full group-box">
+            <div class="inputs">
+              <div><label for="income">Monthly Income</label><input id="income" type="number" placeholder="e.g. 50000"></div>
+              <div><label for="expenses">Monthly Expenses</label><input id="expenses" type="number" placeholder="e.g. 32000"></div>
+              <div><label for="currentSavings">Current Savings</label><input id="currentSavings" type="number" placeholder="e.g. 100000"></div>
+              <div><label for="age">Age</label><input id="age" type="number" placeholder="e.g. 27"></div>
+              <div><label for="debtEmi">Monthly Debt EMI</label><input id="debtEmi" type="number" placeholder="e.g. 5000"></div>
+              <div><label for="monthlyInvestment">Monthly Investment</label><input id="monthlyInvestment" type="number" placeholder="e.g. 7000"></div>
+              <div><label for="taxSavingAmount">Annual Tax-Saving Investment</label><input id="taxSavingAmount" type="number" placeholder="e.g. 60000"></div>
+              <div><label for="insuranceStatus">Insurance Coverage</label><select id="insuranceStatus"><option value="">Select coverage</option><option value="yes">Yes, both or enough coverage</option><option value="partial">Partial coverage</option><option value="no">No meaningful coverage</option></select></div>
+              <div class="full"><label for="diversificationLevel">Investment Diversification</label><select id="diversificationLevel"><option value="">Select portfolio type</option><option value="diversified">Diversified across multiple options</option><option value="some">Some diversification</option><option value="none">No diversification or no investments yet</option></select></div>
+            </div>
+          </div>
+          <div id="studentFields" class="full inputs hidden group-box"><div><label for="monthlyAllowance">Monthly Allowance</label><input id="monthlyAllowance" type="number" placeholder="e.g. 8000"></div><div><label for="careerStage">Career Stage</label><input id="careerStage" placeholder="e.g. College student, intern, fresher"></div><div class="full"><label for="educationGoal">Education or Skill Goal</label><input id="educationGoal" placeholder="e.g. Masters abroad, coding course, certification plan"></div></div>
+          <div id="salariedFields" class="full inputs hidden group-box"><div><label for="employmentType">Employment Type</label><input id="employmentType" placeholder="e.g. Full-time, contract, hybrid"></div><div><label for="salaryGrowthGoal">Salary Growth Goal</label><input id="salaryGrowthGoal" placeholder="e.g. 20% hike, switch role, promotion"></div><div class="full"><label for="majorUpcomingExpense">Major Upcoming Expense</label><input id="majorUpcomingExpense" placeholder="e.g. Home down payment, bike, travel, certification"></div></div>
+          <div id="coupleFields" class="full inputs hidden group-box"><div><label for="partnerIncome">Partner Monthly Income</label><input id="partnerIncome" type="number" placeholder="e.g. 45000"></div><div><label for="homePlanning">Home Planning</label><input id="homePlanning" placeholder="e.g. Renting, planning to buy, already paying loan"></div><div class="full"><label for="jointGoal">Joint Financial Goal</label><input id="jointGoal" placeholder="e.g. Save for home, travel fund, child planning"></div></div>
+          <div id="parentFields" class="full inputs hidden group-box"><div><label for="numberOfDependents">Number of Dependents</label><input id="numberOfDependents" type="number" placeholder="e.g. 2"></div><div><label for="familyPriority">Top Family Priority</label><input id="familyPriority" placeholder="e.g. Safety, school fees, stability, medical cover"></div><div class="full"><label for="childEducationGoal">Child Education Goal</label><input id="childEducationGoal" placeholder="e.g. School fund, college fund, long-term education corpus"></div></div>
+          <div id="retirementFields" class="full inputs hidden group-box"><div><label for="retirementAgeGoal">Retirement Age Goal</label><input id="retirementAgeGoal" type="number" placeholder="e.g. 58"></div><div><label for="existingRetirementCorpus">Existing Retirement Corpus</label><input id="existingRetirementCorpus" type="number" placeholder="e.g. 1200000"></div><div class="full"><label for="postRetirementPriority">Post-Retirement Priority</label><input id="postRetirementPriority" placeholder="e.g. Stable income, low risk, healthcare, travel"></div></div>
+          <details class="full collapsible">
+            <summary>Optional extra notes</summary>
+            <div style="margin-top:12px;"><label for="financialNotes">Extra Notes</label><textarea id="financialNotes" placeholder="Add any personal context, constraints, or imported financial summary here."></textarea></div>
+          </details>
+          <div class="full badge-row" style="margin-bottom:0;"><button class="primary" onclick="analyze()">Generate Adaptive Score</button><button class="ghost" onclick="loadSample()">Load Demo Sample</button></div>
+          <p id="analysisError" class="error full"></p>
+        </div>
+      </div>
+      <div class="card"><h2>Visual Snapshot</h2><div id="result" class="result-box"><div class="compact-panel"><strong>Ready for analysis</strong><p style="margin:8px 0 0;">Select category, fill the required fields, and click <strong>Generate Adaptive Score</strong>. Your score and advice will appear here only after submission.</p></div></div></div>
+    </section>
+    <section class="card" style="margin-top:20px;">
+      <h2>ArthaGuide Coach</h2>
+      <p class="subtext">The chatbot now uses both core financial data and life-stage-specific details to answer differently for different users.</p>
+      <div id="chatBox" class="chat-box"><div class="message bot"><strong>ArthaGuide Coach:</strong> Select your category, fill the adaptive onboarding, then ask what matters most in your situation.</div></div>
+      <div class="chat-actions"><input id="chatInput" placeholder="Ask your next money question..."><button id="sendButton" class="primary" onclick="sendMessage()">Send</button><button class="secondary" onclick="resetChat()">Reset Chat</button></div>
+      <p id="chatError" class="error"></p>
+    </section>
+  </div>
+  <script>
+    const API_BASE="",STORAGE_KEY="moneyMentorAdaptiveForm",RESULT_KEY="moneyMentorAdaptiveResult";let sessionId=localStorage.getItem("moneyMentorSessionId")||"";
+    const groups={student:"studentFields",salaried:"salariedFields",newly_married:"coupleFields",parent:"parentFields",pre_retirement:"retirementFields"};
+    const ids=["category","primaryGoal","income","expenses","currentSavings","age","debtEmi","monthlyInvestment","taxSavingAmount","insuranceStatus","diversificationLevel","financialNotes","monthlyAllowance","educationGoal","careerStage","employmentType","salaryGrowthGoal","majorUpcomingExpense","partnerIncome","jointGoal","homePlanning","numberOfDependents","childEducationGoal","familyPriority","retirementAgeGoal","existingRetirementCorpus","postRetirementPriority"];
+    const byId=id=>document.getElementById(id);
+    const formatCurrency=v=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(v);
+    function getFormData(){const d={};ids.forEach(id=>d[id]=byId(id).value);return d}
+    function setFormData(data){Object.entries(data).forEach(([k,v])=>{if(byId(k))byId(k).value=v||""});updateCategoryFields()}
+    function saveFormState(){localStorage.setItem(STORAGE_KEY,JSON.stringify(getFormData()))}
+    function restoreFormState(){const s=localStorage.getItem(STORAGE_KEY);if(!s)return;try{setFormData(JSON.parse(s))}catch(e){localStorage.removeItem(STORAGE_KEY)}}
+    function updateCategoryFields(){Object.values(groups).forEach(id=>byId(id).classList.add("hidden"));const c=byId("category").value;if(groups[c])byId(groups[c]).classList.remove("hidden")}
+    function addMessage(role,text){const d=document.createElement("div"),s=document.createElement("strong");d.className=`message ${role}`;s.textContent=role==="user"?"You:":"ArthaGuide Coach:";d.appendChild(s);d.appendChild(document.createTextNode(` ${text}`));byId("chatBox").appendChild(d);byId("chatBox").scrollTop=byId("chatBox").scrollHeight}
+    function addThinkingMessage(){const d=document.createElement("div");d.className="message bot thinking";d.id="thinkingMessage";d.textContent="ArthaGuide Coach is thinking...";byId("chatBox").appendChild(d)}
+    function removeThinkingMessage(){const n=byId("thinkingMessage");if(n)n.remove()}
+    function listPanel(title,items){return `<div class="panel"><h3 class="section-title">${title}</h3><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`}
+    function priorityCards(items){return items.map(i=>`<div class="priority-card">${i.title}<strong>${i.score}/100</strong><p>${i.improveTip}</p></div>`).join("")}
+    function dimensionCards(items){return items.map(i=>`<div class="progress-card"><div class="progress-head"><span>${i.title}</span><span>${i.score}/100</span></div><div class="progress-track"><div class="progress-fill" style="width:${i.score}%"></div></div><p>${i.description}</p><p><strong>Why it matters:</strong> ${i.whyItMatters}</p><span class="mini-label">${i.improveTip}</span></div>`).join("")}
+    function radarCards(items){return items.map(i=>`<div class="radar-row"><div class="radar-label">${i.title}</div><div class="radar-track"><div class="radar-fill" style="width:${i.score}%"></div></div><strong>${i.score}</strong></div>`).join("")}
+    function journeyCards(j){return j.steps.map(s=>`<div class="journey-step">${s}</div>`).join("")}
+    function renderResult(d){byId("result").innerHTML=`<div class="score-band"><div><strong style="font-size:1.2rem;">${d.categoryLabel} Score Snapshot</strong><p style="margin:6px 0 0;">${d.message}</p><p style="margin:8px 0 0;"><strong>Goal:</strong> ${d.primaryGoal}</p></div><span class="score-pill">${d.status}: ${d.score}/100</span></div><div class="badge-row"><span class="badge">${d.categoryLabel}</span><span class="badge">${d.primaryGoal}</span></div><div class="metrics"><div class="metric">Savings<strong>${formatCurrency(d.monthlySavings)}</strong></div><div class="metric">Emergency<strong>${d.emergencyMonths} months</strong></div><div class="metric">Debt<strong>${d.debtRatio}%</strong></div><div class="metric">Investing<strong>${d.investmentRatio}%</strong></div><div class="metric">Saving Rate<strong>${d.savingsRatio}%</strong></div><div class="metric">Expense Rate<strong>${d.expenseRatio}%</strong></div></div><div class="radar-box"><h3 class="section-title">Score Diagram</h3>${radarCards(d.dimensions)}</div><div><h3 class="section-title">Top Priorities</h3><div class="priority-grid">${priorityCards(d.topPriorities)}</div></div><div class="panel-grid">${listPanel("Do Now",d.actionPlan.now)}${listPanel("Next 30 Days",d.actionPlan.next30Days)}${listPanel("Category Inputs Used",d.categorySummary)}${listPanel("Recommendations",d.recommendations.slice(0,3))}</div><details class="collapsible"><summary>View full score breakdown</summary><div style="margin-top:12px"><div class="dimension-grid">${dimensionCards(d.dimensions)}</div><div class="panel-grid" style="margin-top:12px">${listPanel(d.lifeJourney.title,d.lifeJourney.steps)}${listPanel("Next 90 Days",d.actionPlan.next90Days)}${listPanel("Coach Nudges",d.nudges)}</div><div class="compact-panel" style="margin-top:12px"><p><strong>Category logic:</strong> ${d.explainability.categoryReason}</p><p><strong>What improves score:</strong> ${d.explainability.whatImprovesScore}</p><p><strong>Investment Direction:</strong> ${d.investment}</p></div></div></details>`;localStorage.setItem(RESULT_KEY,JSON.stringify(d))}
+    function restoreResult(){const s=localStorage.getItem(RESULT_KEY);if(!s)return;try{renderResult(JSON.parse(s))}catch(e){localStorage.removeItem(RESULT_KEY)}}
+    function loadSample(){setFormData({category:"student",primaryGoal:"Save for higher studies and build early investing habit",income:"18000",expenses:"12000",currentSavings:"25000",age:"21",debtEmi:"0",monthlyInvestment:"1500",taxSavingAmount:"0",insuranceStatus:"no",diversificationLevel:"none",financialNotes:"Student doing part-time internship and wants to avoid wasting allowance.",monthlyAllowance:"8000",educationGoal:"Pay for certification and build study-abroad fund",careerStage:"College student and intern"});saveFormState()}
+    async function analyze(){saveFormState();byId("analysisError").textContent="";try{const res=await fetch(`${API_BASE}/analyze`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...getFormData(),sessionId})});const data=await res.json();if(!res.ok)throw new Error(data.error||"Unable to analyze your finances.");sessionId=data.sessionId;localStorage.setItem("moneyMentorSessionId",sessionId);renderResult(data);addMessage("bot","Your adaptive score is ready. Ask me why this category got these priorities, or how to improve one weak score by 10 points.")}catch(error){byId("analysisError").textContent=error.message}}
+    async function sendMessage(){const input=byId("chatInput"),sendButton=byId("sendButton"),msg=input.value.trim();byId("chatError").textContent="";if(!msg)return;addMessage("user",msg);input.value="";input.disabled=true;sendButton.disabled=true;addThinkingMessage();try{const res=await fetch(`${API_BASE}/chat`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:msg,sessionId})});const data=await res.json();if(!res.ok)throw new Error(data.error||"Unable to send message.");sessionId=data.sessionId;localStorage.setItem("moneyMentorSessionId",sessionId);removeThinkingMessage();addMessage("bot",data.reply)}catch(error){removeThinkingMessage();byId("chatError").textContent=error.message}finally{input.disabled=false;sendButton.disabled=false;input.focus()}}
+    async function resetChat(){byId("chatError").textContent="";if(!sessionId){byId("chatBox").innerHTML="";addMessage("bot","Chat reset. Complete the score flow and ask a fresh question.");return}await fetch(`${API_BASE}/reset`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sessionId})});byId("chatBox").innerHTML="";addMessage("bot","Chat reset. Ask a fresh question after analysis.")}
+    ids.forEach(id=>{document.addEventListener("input",e=>{if(e.target&&e.target.id===id)saveFormState()});document.addEventListener("change",e=>{if(e.target&&e.target.id===id){if(id==="category")updateCategoryFields();saveFormState()}})});
+    byId("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
+    restoreFormState();updateCategoryFields();restoreResult();
+  </script>
+</body>
+</html>
